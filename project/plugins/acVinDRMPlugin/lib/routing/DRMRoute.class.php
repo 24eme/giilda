@@ -19,7 +19,7 @@ class DRMRoute extends sfObjectRoute implements InterfaceEtablissementRoute {
             throw new sfError403Exception("Vous n'avez pas le droit d'accéder à cette DRM");
         }
         if(!$myUser->hasCredential('teledeclaration_drm') && !$myUser->isAdmin()) {
-            throw new sfError404Exception("Vous n'avez pas le droit d'accéder à cette DRM");
+            throw new sfError403Exception("Vous n'avez pas le droit d'accéder à cette DRM");
         }
         $control = isset($this->options['control']) ? $this->options['control'] : array();
 
