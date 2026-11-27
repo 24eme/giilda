@@ -16,7 +16,7 @@ class DRMRoute extends sfObjectRoute implements InterfaceEtablissementRoute {
         $myUser = sfContext::getInstance()->getUser();
         if ($myUser->hasCredential('teledeclaration_drm') &&
                 !in_array($this->drm->getEtablissement()->id_societe, $myUser->getCompte()->getSociete()->getSocietesLieesIds())) {
-            throw new sfError404Exception("Vous n'avez pas le droit d'accéder à cette DRM");
+            throw new sfError403Exception("Vous n'avez pas le droit d'accéder à cette DRM");
         }
         if(!$myUser->hasCredential('teledeclaration_drm') && !$myUser->isAdmin()) {
             throw new sfError404Exception("Vous n'avez pas le droit d'accéder à cette DRM");
