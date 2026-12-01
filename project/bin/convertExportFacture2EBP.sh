@@ -3,7 +3,7 @@ echo "Document - N° document;Document - Date;Document - Code client;Document - 
 cat | grep ";LIGNE;" | awk -F ";" '
 function trunc(len, str) { return sprintf("%-" len "s", sprintf("%." len "s", str)) }
 {
-    numero_facture = sprintf("FA%08d", $4);
+    numero_facture = $4;
     date_facturation = gensub(/([0-9]{4})-([0-9]{2})-([0-9]{2})/, "\\3/\\2/\\1", "g", $2);
     code_comptable = $25
     raison_sociale = $16
@@ -17,4 +17,4 @@ function trunc(len, str) { return sprintf("%-" len "s", sprintf("%." len "s", st
     tauxtva=20
     prixunitaireht=$22
     print numero_facture ";" date_facturation ";" code_comptable ";" raison_sociale ";" code_article ";" libelle ";" quantite ";" tauxtva ";" prixunitaireht
-}' | grep -E "^FA[0-9]+"
+}' | grep -E "^[A-Z]*[0-9]+;"

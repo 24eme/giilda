@@ -2,8 +2,10 @@
 
 . bin/config.inc
 
-php symfony export:facture $SYMFONYTASKOPTIONS --interpro=INTERPRO-UIVCCL --horstaxe=true > $TMP/factures.csv
-cat $TMP/factures.csv | bash bin/convertExportFacture2EBP.sh | iconv -f UTF8 -t IBM437//TRANSLIT | sed 's/$/\r/' > $TMP/factures_ebp.csv
+INTERPRO=$1
+
+php symfony export:facture $SYMFONYTASKOPTIONS --interpro=$INTERPRO --horstaxe=true > $TMP/factures.csv
+cat $TMP/factures.csv | bash bin/convertExportFacture2EBP.sh | iconv -f UTF8 -t ISO_8859-1 | sed 's/$/\r/' > $TMP/factures_ebp.csv
 
 perl bin/convertExportFacture2SyntheseCsv.pl < $TMP/factures.csv > $TMP/factures_synthese.csv
 
