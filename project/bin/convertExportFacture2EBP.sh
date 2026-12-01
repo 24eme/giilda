@@ -10,7 +10,7 @@ function trunc(len, str) { return sprintf("%-" len "s", sprintf("%." len "s", st
     code_article = "DRM15"
     libelle = $5
     if($18) {
-        libelle = libelle "\\n" $18
+        libelle = libelle " : " $18
         code_article = "VRAC15"
     }
     quantite=$21
