@@ -869,9 +869,9 @@ class Societe extends BaseSociete implements InterfaceCompteGenerique, Interface
         }
     }
 
-    public function getDataFromInterproMetas($interpro, $meta) {
+    public function getDataFromInterproMetas($interpro, $meta, $default = null) {
         $metas = $this->getMetasForInterpro($interpro);
-        return ($metas->exist($meta))? $metas->get($meta) : null;
+        return ($metas->exist($meta))? $metas->get($meta) : $default;
     }
 
     public function getIdentifiantByInterpro($interpro = null) {
