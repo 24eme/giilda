@@ -721,18 +721,20 @@ class Facture extends BaseFacture implements InterfaceArchivageDocument {
             throw new sfException('Le déclarant '.$doc->_id.' doit avoir une adresse dans sa Société');
         }
 
+        $interpro = $this->getOrAdd('interpro');
+
         $this->numero_adherent = $doc->getIdentifiantByInterpro($this->getOrAdd('interpro'));
         if($doc->exist('num_interne') && $doc->num_interne) {
             $this->numero_adherent = $doc->num_interne;
         }
         $declarant = $this->declarant;
-        $declarant->nom = $doc->raison_sociale;
+        $declarant->nom = $doc->getDataFromInterproMetas($interpro, 'raison_sociale', $doc->raison_sociale);
         $declarant->adresse = $doc->siege->adresse;
         $declarant->adresse_complementaire = $doc->siege->adresse_complementaire;
         $declarant->commune = $doc->siege->commune;
         $declarant->code_postal = $doc->siege->code_postal;
-        $declarant->raison_sociale = $doc->raison_sociale;
-        $this->code_comptable_client = $doc->getCodeComptableClient($this->getOrAdd('interpro'));
+        $declarant->raison_sociale = $doc->getDataFromInterproMetas($interpro, 'raison_sociale', $doc->raison_sociale);
+        $this->code_comptable_client = $doc->getCodeComptableClient($interpro);
         if ($this->code_comptable_client && $this->getConfiguration()->refClientIsCodeComptable()) {
             $this->numero_adherent = $this->code_comptable_client;
         }
