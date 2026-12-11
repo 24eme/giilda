@@ -123,7 +123,7 @@ class GenerationFacturePDF extends GenerationPDF {
         if(!file_exists(sfConfig::get('sf_root_dir')."/".FactureConfiguration::getInstance($interpro)->getPostGenerationBLScript())) {
             throw new Exception("Script doesn't exist");
         }
-        exec("cd ".sfConfig::get('sf_root_dir')." && bash ".FactureConfiguration::getInstance($interpro)->getPostGenerationBLScript(), $generatedFiles);
+        exec("cd ".sfConfig::get('sf_root_dir')." && bash ".FactureConfiguration::getInstance($interpro)->getPostGenerationBLScript(). " $interpro", $generatedFiles);
         foreach($generatedFiles as $file) {
             $names = explode('|', $file);
             $this->generation->add('fichiers')->add($this->publishFile($names[0], $this->generation->date_emission.'-'.$names[1], ''), $names[2]);

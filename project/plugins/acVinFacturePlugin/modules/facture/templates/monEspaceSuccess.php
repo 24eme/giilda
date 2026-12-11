@@ -95,7 +95,7 @@ use_helper('Float');
               <hr />
           <?php endif; ?>
 
-        <?php if($sf_user->hasCredential(AppUser::CREDENTIAL_ADMIN)): ?>
+        <?php if($sf_user->hasCredential(AppUser::CREDENTIAL_FACTURE)): ?>
         <?php
         try {
             $no_region = ! count($societe->getRegionsViticoles());
