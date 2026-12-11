@@ -50,7 +50,7 @@ class DAE extends BaseDAE implements InterfaceDeclarantDocument {
     }
 
     public function getTypes() {
-        return array('TRAD' => 'Circuits Traditionnels', 'CHR' => 'Café / Hôtel / Restaurant', 'CAVISTE' => 'Caviste', 'GROSSIST' => 'Grossiste', 'GD' => 'Grande Distribution', 'HARD' => 'Hard Discount', 'EXPORT' => 'Export', 'IMPORTAT' => 'Importateur', 'ON_TRADE' => 'Export on trade', 'OFF_TRAD' => 'Export off trade', 'N_HORS_R' => 'Négociant hors région', 'N_VDR' => 'Négociant/Union Vallée du Rhône', 'PART' => 'Vente aux particuliers', 'VPC' => 'Vente par correspondance / internet', 'V_CAVEAU' => 'Vente sur place', 'V_SALON' => 'Vente sur salon', 'AUTRE' => 'Autre');
+        return array('TRAD' => 'Circuits Traditionnels', 'CHR' => 'Café / Hôtel / Restaurant', 'CAVISTE' => 'Caviste', 'GROSSIST' => 'Grossiste', 'GD' => 'Grande Distribution', 'HARD' => 'Hard Discount', 'EXPORT' => 'Export', 'IMPORTAT' => 'Importateur', 'ON_TRADE' => 'Export on trade', 'OFF_TRAD' => 'Export off trade', 'N_HORS_R' => 'Négociant hors région', 'N_VDR' => 'Négociant/Union Vallée du Rhône', 'PART' => 'Vente aux particuliers', 'VPC' => 'Vente par correspondance / internet', 'V_CAVEAU' => 'Vente sur place', 'V_SALON' => 'Vente sur salon', 'NEGOCE_INTERNE' => 'Négoce interne', 'AUTRE' => 'Autre');
     }
 
     public function getConditionnements() {
