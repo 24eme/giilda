@@ -6,7 +6,7 @@ class factureActions extends sfActions {
         if ($this->getUser()->hasCredential(AppUser::CREDENTIAL_FACTURE) && FactureConfiguration::isMultiInterproFacturables()) {
             $this->interpros = FactureConfiguration::getInterproFacturables($this->getUser()->getCompte()->getDroitValue('facture'));
             $interpro = $request->getParameter('interpro', method_exists($this->getUser()->getCompte(), 'getInterproFacturable') ? $this->getUser()->getCompte()->getInterproFacturable() : null);
-            if(!array_key_exists($interpro, $this->interpros)) {
+            if(count($this->interpros) > 0 && !array_key_exists($interpro, $this->interpros)) {
                 $interpro = null;
             }
             if(!$interpro) {
